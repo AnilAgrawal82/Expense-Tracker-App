@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test LocalStorage</title>
+</head>
+<body>
+    <h1>LocalStorage Test</h1>
+    <button onclick="saveData()">Save Test Data</button>
+    <button onclick="loadData()">Load Test Data</button>
+    <button onclick="clearData()">Clear Data</button>
+    <div id="output"></div>
+
+    <script>
+        function saveData() {
+            const testData = {
+                expenses: [
+                    {
+                        id: "1",
+                        amount: 25.50,
+                        description: "Test Expense",
+                        category: "Food & Dining",
+                        date: new Date()
+                    }
+                ],
+                budgets: [
+                    {
+                        id: "1",
+                        category: "Food & Dining",
+                        limit: 500,
+                        spent: 0,
+                        period: "monthly"
+                    }
+                ]
+            };
+            
+            localStorage.setItem('expenses', JSON.stringify(testData.expenses));
+            localStorage.setItem('budgets', JSON.stringify(testData.budgets));
+            document.getElementById('output').innerHTML = 'Data saved!';
+            console.log('Saved:', testData);
+        }
+
+        function loadData() {
+            const expenses = localStorage.getItem('expenses');
+            const budgets = localStorage.getItem('budgets');
+            
+            const output = document.getElementById('output');
+            output.innerHTML = `
+                <h3>Loaded Data:</h3>
+                <p><strong>Expenses:</strong> ${expenses}</p>
+                <p><strong>Budgets:</strong> ${budgets}</p>
+            `;
+            console.log('Loaded expenses:', expenses);
+            console.log('Loaded budgets:', budgets);
+        }
+
+        function clearData() {
+            localStorage.removeItem('expenses');
+            localStorage.removeItem('budgets');
+            localStorage.removeItem('savingsStreak');
+            document.getElementById('output').innerHTML = 'Data cleared!';
+        }
+
+        // Load data on page load
+        window.onload = function() {
+            loadData();
+        };
+    </script>
+</body>
+</html>
